@@ -38,6 +38,9 @@ class SendVocalCampaignRequest extends BaseRequest
     /** @var string */
     private $sendAt;
 
+    /** @var bool */
+    private $simulationMode;
+
     public function __construct()
     {
         $this->method = HttpMethodEnum::POST;
@@ -193,5 +196,21 @@ class SendVocalCampaignRequest extends BaseRequest
     public function setVoiceLanguage(string $voiceLanguage): void
     {
         $this->voiceLanguage = $voiceLanguage;
+    }
+
+    /**
+     * @return bool
+     */
+    public function getSimulationMode(): bool
+    {
+        return (bool) $this->simulationMode;
+    }
+
+    /**
+     * @param bool $simulationMode
+     */
+    public function setSimulationMode(bool $simulationMode): void
+    {
+        $this->simulationMode = $simulationMode;
     }
 }
