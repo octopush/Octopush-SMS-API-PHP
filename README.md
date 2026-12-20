@@ -8,6 +8,8 @@ Octopush SMS API PHP client.
 $ composer require octopush/sms-api
 ```
 
+Requires PHP 8.1 or later (tested on 8.1 to 8.4) and Guzzle 7.9 or later. Version 2.0.x remains available for older PHP versions.
+
 ## Usage
 
 #### Sending a text SMS Campaign
@@ -133,6 +135,30 @@ $content = $client->send($request);
         }
     ]
 }
+```
+
+#### Simulation mode
+
+Both campaign requests accept `$request->setSimulationMode(true);`: the API checks the request and answers without sending anything.
+
+#### HTTP options
+
+The third argument of the client takes [Guzzle request options](https://docs.guzzlephp.org/en/stable/request-options.html), for example a timeout, a proxy or your own certificate authority bundle:
+
+```php
+$client = new Octopush\Client('*****@mail.com', '***API-KEY***', [
+    'timeout' => 10,
+    'verify' => '/etc/ssl/certs/my-company-ca.pem',
+]);
+```
+
+The authentication headers are always set by the client. An empty answer gives an empty array; an answer that is not a JSON object throws an `UnexpectedValueException`.
+
+## Tests
+
+```bash
+$ composer install
+$ composer test
 ```
 
 ## cURL examples

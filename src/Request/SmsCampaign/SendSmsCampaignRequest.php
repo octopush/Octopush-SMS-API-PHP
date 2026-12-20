@@ -183,7 +183,7 @@ class SendSmsCampaignRequest extends BaseRequest
      */
     public function getSimulationMode(): bool
     {
-        return $this->simulationMode;
+        return (bool) $this->simulationMode;
     }
 
     /**
